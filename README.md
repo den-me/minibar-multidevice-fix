@@ -1,4 +1,4 @@
-# MiniBar
+# MiniBar — Multi-Device Fix
 
 [![build](https://github.com/AceisX/minibar-now-playing-overlay/actions/workflows/build.yml/badge.svg)](https://github.com/AceisX/minibar-now-playing-overlay/actions/workflows/build.yml)
 
