@@ -120,6 +120,7 @@ private:
     ULONGLONG artFadeStart_ = 0;
     int   pressedArea_   = 0;
     bool  dragging_      = false;
+    bool  tapPause_      = false;  // taskbar: click sul corpo del player = play/pausa
     POINT dragCursor_{};
     POINT dragOrigin_{};
 

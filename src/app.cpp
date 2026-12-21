@@ -861,6 +861,10 @@ LRESULT App::Handle(UINT msg, WPARAM wParam, LPARAM lParam) {
                 pressedArea_ = static_cast<int>(area);
                 SetCapture(hwnd_);
                 Redraw();
+            } else if (area == HitArea::Drag && cfg_.mode == BarMode::Taskbar) {
+                // Click sul corpo del player (fuori da pulsanti e progress): play/pausa.
+                tapPause_ = true;
+                SetCapture(hwnd_);
             } else if (area == HitArea::Drag && cfg_.mode == BarMode::Overlay) {
                 dragging_ = true;
                 GetCursorPos(&dragCursor_);
@@ -907,6 +911,14 @@ LRESULT App::Handle(UINT msg, WPARAM wParam, LPARAM lParam) {
                 }
                 pressedArea_ = 0;
                 Redraw();
+                return 0;
+            }
+
+            if (tapPause_) {
+                tapPause_ = false;
+                ReleaseCapture();
+                // Vale solo se il rilascio avviene ancora sul corpo del player.
+                if (renderer_.HitTest(pt, st) == HitArea::Drag) smtc_.TogglePlayPause();
                 return 0;
             }
 
